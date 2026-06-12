@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bargain Bytes | Support Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #02050a !important;
+            background-image: 
+                linear-gradient(rgba(255, 136, 0, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 136, 0, 0.01) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 5, 10, 0.93) 0%, rgba(2, 5, 10, 0.85) 50%, rgba(2, 5, 10, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80') !important;
+            background-size: 40px 40px, 40px 40px, 100% 100%, cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        .sub-font { font-family: 'Rajdhani', sans-serif; }
+        .tab-link { position: relative; transition: all 0.3s ease; }
+        .tab-link::after {
+            content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
+            background: #ff8800; box-shadow: 0 0 8px #ff8800; transition: all 0.3s ease; transform: scaleX(0);
+        }
+        .tab-link:hover::after, .tab-link.active::after { transform: scaleX(1); }
+        
+        /* Tactical block cards styling */
+        .info-card {
+            background: linear-gradient(135deg, rgba(15, 10, 5, 0.7) 0%, rgba(3, 5, 10, 0.5) 100%);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 136, 0, 0.1);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            border-color: rgba(255, 136, 0, 0.25);
+            box-shadow: 0 0 20px rgba(255, 136, 0, 0.04);
+        }
+        
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+        .dropdown-wrapper:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen selection:bg-amber-500 selection:text-black">
+
+    <header class="bg-[#02050a]/95 backdrop-blur-md sticky top-0 z-50 px-12 py-3 flex items-center justify-between border-b border-gray-900/60">
+        <a href="index.html" class="flex items-center space-x-3.5 group">
+            <div class="w-10 h-10 rounded-full border border-orange-500/30 bg-black/40 flex items-center justify-center shadow-[0_0_10px_rgba(255,136,0,0.15)]">
+                <i class="fa-solid fa-cube text-sm text-[#ff8800]"></i>
+            </div>
+            <div class="flex flex-col justify-center items-center text-center">
+                <span class="text-xl font-black tracking-widest text-[#00f3ff] uppercase leading-none">BARGAIN</span>
+                <span class="text-[12px] font-black tracking-[0.34em] text-[#ff8800] uppercase mt-1.5 pl-[0.34em] leading-none">BYTES</span>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8 text-[11px] font-extrabold tracking-[0.18em] text-gray-400">
+            <div class="relative py-3"><a href="index.html" class="tab-link hover:text-white">HOME</a></div>
+            
+            <div class="dropdown-wrapper relative py-3">
+                <a href="editing.html" class="tab-link hover:text-white flex items-center space-x-1">
+                    <span>EDITING</span><i class="fa-solid fa-chevron-down text-[8px] opacity-60"></i>
+                </a>
+                <div class="dropdown-menu absolute left-1/2 -translate-x-1/2 top-full mt-1 w-80 bg-[#030812]/95 border border-amber-500/20 rounded-md p-4 shadow-2xl backdrop-blur-lg space-y-3">
+                    <div class="text-[9px] font-black tracking-widest text-[#ff8800] pb-1 border-b border-gray-900">PRODUCTION MODULES</div>
+                    <a href="editing.html" class="flex items-center space-x-3 p-2 rounded hover:bg-amber-500/5 group/item">
+                        <div class="text-[#ff8800] text-xs"><i class="fa-solid fa-film"></i></div>
+                        <div class="text-[10px] font-bold text-white tracking-wide">GAME MONTAGES</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dropdown-wrapper relative py-3">
+                <a href="accounts.html" class="tab-link hover:text-white flex items-center space-x-1">
+                    <span>ACCOUNTS</span><i class="fa-solid fa-chevron-down text-[8px] opacity-60"></i>
+                </a>
+                <div class="dropdown-menu absolute left-1/2 -translate-x-1/2 top-full mt-1 w-80 bg-[#030812]/95 border border-cyan-500/20 rounded-md p-4 shadow-2xl backdrop-blur-lg space-y-3">
+                    <div class="text-[9px] font-black tracking-widest text-[#00f3ff] pb-1 border-b border-gray-900">VERIFIED INVENTORY</div>
+                    <a href="accounts.html" class="flex items-center space-x-3 p-2 rounded hover:bg-cyan-500/5 group/item">
+                        <div class="text-[#00f3ff] text-xs"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="text-[10px] font-bold text-white tracking-wide">PREMIUM INVENTORY</div>
+                    </a>
+                </div>
+            </div>
+            <div class="relative py-3"><a href="tickets.html" class="tab-link hover:text-white">TICKETS</a></div>
+            
+            <div class="relative py-3"><a href="support.html" class="tab-link active text-[#ff8800]">SUPPORT / FAQS</a></div>
+        </nav>
+
+        <div class="flex items-center space-x-3 text-[12px] font-black tracking-wider">
+            <button class="border-2 border-cyan-500/80 text-[#00f3ff] px-5 py-2 rounded-md hover:bg-cyan-500/10 transition-all">LOGIN</button>
+            <button class="bg-[#ff8800] text-black border-2 border-[#ff8800] px-5 py-2 rounded-md hover:bg-amber-500 shadow-[0_0_15px_rgba(255,136,0,0.25)] transition-all">REGISTER</button>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 mt-16 space-y-12 pb-24">
+        
+        <div class="space-y-6">
+            <div class="border-l-2 border-cyan-400 pl-3">
+                <div class="text-[9px] font-black tracking-[0.3em] text-[#00f3ff] uppercase mb-0.5">ACQUISITION ARCHITECTURE</div>
+                <h2 class="text-xl font-black text-white tracking-wide uppercase">ORDERING PROTOCOLS</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono">
+                <div class="info-card border-l-2 border-l-cyan-400 rounded p-6 space-y-4">
+                    <div class="text-sm font-black text-[#00f3ff] uppercase flex items-center space-x-2">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <span>VIA THE WEBSITE</span>
+                    </div>
+                    <ol class="text-[11px] font-sans font-bold text-gray-400 space-y-2.5 list-none">
+                        <li class="leading-relaxed"><span class="text-cyan-400">1.</span> Browse through our <span class="text-white">Accounts Vault</span> or Editing catalog.</li>
+                        <li class="leading-relaxed"><span class="text-cyan-400">2.</span> Select your digital asset tier module and click order/checkout.</li>
+                        <li class="leading-relaxed"><span class="text-cyan-400">3.</span> Input your setup credentials on our secure transaction layout.</li>
+                        <li class="leading-relaxed"><span class="text-cyan-400">4.</span> Complete your payment to trigger automated instant system delivery.</li>
+                    </ol>
+                </div>
+
+                <div class="info-card border-l-2 border-l-indigo-500 rounded p-6 space-y-4">
+                    <div class="text-sm font-black text-indigo-400 uppercase flex items-center space-x-2">
+                        <i class="fa-brands fa-discord"></i>
+                        <span>VIA DISCORD HUB</span>
+                    </div>
+                    <ol class="text-[11px] font-sans font-bold text-gray-400 space-y-2.5 list-none">
+                        <li class="leading-relaxed"><span class="text-indigo-400">1.</span> Access our server framework using the community portal action link below.</li>
+                        <li class="leading-relaxed"><span class="text-indigo-400">2.</span> Navigate directly to our dedicated <span class="text-emerald-400">#open-ticket</span> text channel.</li>
+                        <li class="leading-relaxed"><span class="text-indigo-400">3.</span> State the specific account inventory item or editing bundle you want.</li>
+                        <li class="leading-relaxed"><span class="text-indigo-400">4.</span> An administrator will secure your custom order handles manually.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="border-l-2 border-amber-500 pl-3">
+                <div class="text-[9px] font-black tracking-[0.3em] text-[#ff8800] uppercase mb-0.5">TELEMETRY INTEL</div>
+                <h2 class="text-xl font-black text-white tracking-wide uppercase">SYSTEM FREQUENTLY ASKED QUESTIONS</h2>
+            </div>
+
+            <div class="space-y-3.5">
+                <div class="info-card rounded px-5 py-4 space-y-2">
+                    <div class="text-[11px] md:text-xs font-black text-white uppercase tracking-wide flex items-center space-x-2">
+                        <span class="text-[#ff8800] font-bold">&gt;</span>
+                        <span>HOW FAST ARE ACCOUNTS DELIVERED AFTER PAYMENT?</span>
+                    </div>
+                    <p class="text-[12px] text-gray-400 sub-font font-semibold tracking-wide pl-4 leading-relaxed">
+                        Website orders utilize our automation engine for immediate asset dispatch. Discord ticket orders are processed manually, usually taking between 10-30 minutes.
+                    </p>
+                </div>
+
+                <div class="info-card rounded px-5 py-4 space-y-2">
+                    <div class="text-[11px] md:text-xs font-black text-white uppercase tracking-wide flex items-center space-x-2">
+                        <span class="text-[#ff8800] font-bold">&gt;</span>
+                        <span>ARE EDITING TURNAROUNDS ADJUSTABLE FOR FAST DELIVERIES?</span>
+                    </div>
+                    <p class="text-[12px] text-gray-400 sub-font font-semibold tracking-wide pl-4 leading-relaxed">
+                        Yes. Our standard delivery takes 48-72 hours, but express fast-track production options can be configured straight inside your order ticket.
+                    </p>
+                </div>
+
+                <div class="info-card rounded px-5 py-4 space-y-2">
+                    <div class="text-[11px] md:text-xs font-black text-white uppercase tracking-wide flex items-center space-x-2">
+                        <span class="text-[#ff8800] font-bold">&gt;</span>
+                        <span>WHAT SECURE PAYMENT CHANNELS DO YOU ACCEPT?</span>
+                    </div>
+                    <p class="text-[12px] text-gray-400 sub-font font-semibold tracking-wide pl-4 leading-relaxed">
+                        We verify standard localized digital easy-transfer services, main mobile network payment infrastructure, and universal transactions directly within our gateway structures.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

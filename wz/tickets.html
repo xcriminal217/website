@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bargain Bytes | Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #02050a !important;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        .glass-card { background: rgba(3, 9, 22, 0.6); backdrop-filter: blur(6px); border: 1px solid rgba(0, 243, 255, 0.08); }
+        .sub-font { font-family: 'Rajdhani', sans-serif; }
+        .tab-link { position: relative; transition: all 0.3s ease; }
+        .tab-link::after {
+            content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
+            background: #00f3ff; transition: all 0.3s ease; transform: scaleX(0);
+        }
+        .tab-link:hover::after, .tab-link.active::after { transform: scaleX(1); }
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.25s; }
+        .dropdown-wrapper:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen">
+
+    <header class="bg-[#02050a]/95 backdrop-blur-md sticky top-0 z-50 px-12 py-3 flex items-center justify-between border-b border-gray-900/60">
+        <a href="index.html" class="flex items-center space-x-3.5 group">
+            <div class="w-10 h-10 rounded-full border border-cyan-500/30 bg-black/40 flex items-center justify-center">
+                <i class="fa-solid fa-cube text-sm text-[#00f3ff]"></i>
+            </div>
+            <div class="flex flex-col justify-center items-center text-center">
+                <span class="text-xl font-black tracking-widest text-[#00f3ff] uppercase leading-none">BARGAIN</span>
+                <span class="text-[12px] font-black tracking-[0.34em] text-[#ff8800] uppercase mt-1.5 pl-[0.34em] leading-none">BYTES</span>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8 text-[11px] font-extrabold tracking-[0.18em] text-gray-400">
+            <div class="relative py-3"><a href="index.html" class="tab-link hover:text-white">HOME</a></div>
+            
+            <div class="dropdown-wrapper relative py-3">
+                <a href="editing.html" class="tab-link hover:text-white">EDITING</a>
+            </div>
+
+            <div class="dropdown-wrapper relative py-3">
+                <a href="accounts.html" class="tab-link hover:text-white">ACCOUNTS</a>
+            </div>
+            
+            <div class="relative py-3"><a href="tickets.html" class="tab-link active text-[#00f3ff]">TICKETS</a></div>
+            
+            <div class="relative py-3"><a href="support.html" class="tab-link hover:text-white">SUPPORT / FAQS</a></div>
+        </nav>
+
+        <div id="navAuthWrapper" class="flex items-center space-x-3 text-[12px] font-black tracking-wider">
+            </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-6 mt-10 pb-24">
+        <div class="mb-8 border-l-2 border-cyan-500 pl-4">
+            <h2 class="text-sm font-black text-cyan-400 uppercase tracking-widest">Communication Line</h2>
+            <h1 class="text-2xl font-black text-white uppercase tracking-wider">Support Center</h1>
+        </div>
+
+        <div class="glass-card rounded-md p-8 space-y-6">
+            <div class="space-y-2">
+                <label class="text-[10px] font-bold text-gray-400 tracking-widest uppercase">Issue Subject</label>
+                <input id="subject" type="text" class="w-full bg-[#02050a] border border-gray-800 p-3 text-sm focus:border-cyan-500 outline-none" placeholder="E.G. ACCOUNT ACCESS ERROR">
+            </div>
+            <div class="space-y-2">
+                <label class="text-[10px] font-bold text-gray-400 tracking-widest uppercase">Issue Description</label>
+                <textarea id="message" rows="5" class="w-full bg-[#02050a] border border-gray-800 p-3 text-sm focus:border-cyan-500 outline-none" placeholder="PROVIDE DETAILS REGARDING THE REQUEST..."></textarea>
+            </div>
+            <button onclick="submitTicket()" class="w-full bg-[#ff8800] text-black font-black text-[11px] tracking-widest py-3 hover:bg-amber-600 transition-all uppercase">SUBMIT TICKET</button>
+        </div>
+
+        <div id="ticket-list" class="mt-10 space-y-4">
+            </div>
+    </main>
+
+    <script>
+        // 1. Rendering Engine
+        function renderTickets() {
+            const list = document.getElementById('ticket-list');
+            const tickets = JSON.parse(localStorage.getItem('my_tickets')) || [];
+            
+            list.innerHTML = tickets.map(t => `
+                <div class="glass-card p-4 border-l-4 border-cyan-500">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-[#00f3ff] font-bold">${t.subject}</span>
+                        <span class="text-gray-500">${t.date}</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">${t.message}</p>
+                </div>
+            `).join('');
+        }
+
+        // 2. Submission Logic
+        function submitTicket() {
+            const subjectEl = document.getElementById('subject');
+            const messageEl = document.getElementById('message');
+
+            if (!subjectEl.value || !messageEl.value) {
+                alert("PLEASE FILL IN ALL FIELDS.");
+                return;
+            }
+
+            const newTicket = {
+                subject: subjectEl.value,
+                message: messageEl.value,
+                date: new Date().toLocaleDateString()
+            };
+
+            const tickets = JSON.parse(localStorage.getItem('my_tickets')) || [];
+            tickets.push(newTicket);
+            localStorage.setItem('my_tickets', JSON.stringify(tickets));
+
+            subjectEl.value = '';
+            messageEl.value = '';
+
+            renderTickets();
+            alert("TICKET DISPATCHED TO OPERATIONS.");
+        }
+
+        // Initialize view
+        renderTickets();
+    </script>
+</body>
+</html>

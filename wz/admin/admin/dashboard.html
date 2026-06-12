@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bargain Bytes | Admin Console</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background: #02050a; font-family: 'Rajdhani', sans-serif; }
+        .glass-card { background: rgba(10, 15, 25, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(0, 243, 255, 0.1); }
+        .nav-item { transition: all 0.3s ease; border-left: 3px solid transparent; }
+        .nav-item:hover, .nav-item.active { background: rgba(0, 243, 255, 0.05); border-left: 3px solid #00f3ff; color: #00f3ff; }
+        .section-view { display: none; }
+        .section-view.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="flex text-gray-300">
+
+    <aside id="sidebar" class="w-64 bg-[#030712] border-r border-gray-900 h-screen fixed z-50 overflow-y-auto">
+        <div class="p-6 text-center border-b border-gray-900">
+            <span class="text-xl font-black text-[#00f3ff] tracking-widest">BARGAIN BYTES</span>
+            <span class="block text-[10px] text-gray-500 uppercase tracking-[0.2em] mt-1">Admin Console</span>
+        </div>
+        <nav class="p-4 space-y-1 font-bold text-xs uppercase tracking-wider">
+            <div onclick="switchView('dashboard')" class="nav-item p-3 cursor-pointer active"><i class="fa-solid fa-chart-line mr-3"></i>Dashboard</div>
+            <div onclick="switchView('accounts')" class="nav-item p-3 cursor-pointer"><i class="fa-solid fa-gamepad mr-3"></i>Gaming Accounts</div>
+            <div onclick="switchView('orders')" class="nav-item p-3 cursor-pointer"><i class="fa-solid fa-box-open mr-3"></i>Orders Management</div>
+            <div onclick="switchView('payments')" class="nav-item p-3 cursor-pointer"><i class="fa-solid fa-credit-card mr-3"></i>Payment Management</div>
+            <div onclick="switchView('support')" class="nav-item p-3 cursor-pointer"><i class="fa-solid fa-headset mr-3"></i>Support Center</div>
+            <div onclick="switchView('analytics')" class="nav-item p-3 cursor-pointer"><i class="fa-solid fa-chart-pie mr-3"></i>Analytics</div>
+        </nav>
+    </aside>
+
+    <main class="ml-64 flex-1 p-8">
+        
+        <section id="dashboard" class="section-view active">
+            <h1 class="text-2xl font-black text-white mb-6 uppercase tracking-wider">System Overview</h1>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="glass-card p-6 border-t-2 border-cyan-500">
+                    <p class="text-[10px] text-gray-400 uppercase">Total Revenue</p>
+                    <p class="text-2xl font-black text-[#00f3ff]">$12,450.00</p>
+                </div>
+                <div class="glass-card p-6 border-t-2 border-purple-500">
+                    <p class="text-[10px] text-gray-400 uppercase">Pending Orders</p>
+                    <p class="text-2xl font-black text-white">48</p>
+                </div>
+                <div class="glass-card p-6 border-t-2 border-orange-500">
+                    <p class="text-[10px] text-gray-400 uppercase">Active Tickets</p>
+                    <p class="text-2xl font-black text-white">12</p>
+                </div>
+                <div class="glass-card p-6 border-t-2 border-green-500">
+                    <p class="text-[10px] text-gray-400 uppercase">New Customers</p>
+                    <p class="text-2xl font-black text-white">124</p>
+                </div>
+            </div>
+            
+            <div class="glass-card p-6">
+                <h2 class="text-sm font-black text-white mb-4 uppercase tracking-widest">Revenue Growth</h2>
+                <canvas id="revenueChart" height="100"></canvas>
+            </div>
+        </section>
+
+        <section id="accounts" class="section-view">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-black text-white uppercase tracking-wider">Account Inventory</h1>
+                <button class="bg-[#00f3ff] text-black font-black text-xs px-4 py-2 uppercase hover:bg-cyan-400">Add New Listing</button>
+            </div>
+            <div class="glass-card overflow-hidden">
+                <table class="w-full text-left text-xs uppercase tracking-wide">
+                    <thead class="bg-gray-900/50 text-gray-400">
+                        <tr>
+                            <th class="p-4">Product</th>
+                            <th class="p-4">Category</th>
+                            <th class="p-4">Price</th>
+                            <th class="p-4">Status</th>
+                            <th class="p-4">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-800">
+                        <tr>
+                            <td class="p-4 font-bold">Steam Premium Account</td>
+                            <td class="p-4 text-cyan-400">Steam</td>
+                            <td class="p-4">$49.99</td>
+                            <td class="p-4 text-green-400">Available</td>
+                            <td class="p-4"><i class="fa-solid fa-pen-to-square mr-2"></i><i class="fa-solid fa-trash"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="support" class="section-view">
+            <h1 class="text-2xl font-black text-white mb-6 uppercase tracking-wider">Support Tickets</h1>
+            <div class="space-y-4">
+                <div class="glass-card p-4 flex justify-between items-center border-l-4 border-orange-500">
+                    <div>
+                        <p class="font-bold">#TK-9921 - Account Access Failure</p>
+                        <p class="text-[10px] text-gray-500">User: Ahmed10 | Priority: High</p>
+                    </div>
+                    <button class="text-xs bg-gray-800 px-3 py-1 hover:bg-gray-700">View Ticket</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="orders" class="section-view">
+             <h1 class="text-2xl font-black text-white mb-6 uppercase tracking-wider">Orders Management</h1>
+             <div class="glass-card p-8 text-center text-gray-500">Orders content module goes here.</div>
+        </section>
+
+        <section id="payments" class="section-view">
+            <h1 class="text-2xl font-black text-white mb-6 uppercase tracking-wider">Payment Logs</h1>
+            <div class="glass-card p-8 text-center text-gray-500">Payment verification module goes here.</div>
+       </section>
+
+       <section id="analytics" class="section-view">
+            <h1 class="text-2xl font-black text-white mb-6 uppercase tracking-wider">Advanced Analytics</h1>
+            <div class="glass-card p-8 text-center text-gray-500">Sales statistics charts go here.</div>
+       </section>
+
+    </main>
+
+    <script>
+        // NAVIGATION LOGIC
+        function switchView(viewId) {
+            document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(viewId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // CHART CONFIGURATION
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Revenue ($)',
+                    data: [1200, 1900, 3000, 5000, 2000, 12450],
+                    borderColor: '#00f3ff',
+                    backgroundColor: 'rgba(0, 243, 255, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+    </script>
+</body>
+</html>

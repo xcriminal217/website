@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bargain Bytes | Accounts Vault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #02050a !important;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 5, 10, 0.93) 0%, rgba(2, 5, 10, 0.85) 50%, rgba(2, 5, 10, 0.95) 100%),
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80') !important;
+            background-size: 40px 40px, 40px 40px, 100% 100%, cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.05em;
+        }
+        .sub-font { font-family: 'Rajdhani', sans-serif; }
+        .tab-link { position: relative; transition: all 0.3s ease; }
+        .tab-link::after {
+            content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px;
+            background: #00f3ff; box-shadow: 0 0 8px #00f3ff; transition: all 0.3s ease; transform: scaleX(0);
+        }
+        .tab-link:hover::after, .tab-link.active::after { transform: scaleX(1); }
+        
+        /* Account card layout styles */
+        .account-card {
+            background: linear-gradient(90deg, rgba(3, 10, 15, 0.75) 0%, rgba(2, 5, 10, 0.5) 100%);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 243, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .account-card:hover {
+            border-color: rgba(0, 243, 255, 0.35);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.06);
+        }
+        .account-card::before {
+            content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 45%;
+            background-image: linear-gradient(to right, transparent, rgba(0, 243, 255, 0.02)), url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=600&q=80');
+            background-size: cover; background-position: center; opacity: 0.08; mix-blend-mode: luminosity; pointer-events: none;
+        }
+        
+        .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+        .dropdown-wrapper:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen selection:bg-cyan-500 selection:text-black">
+
+    <header class="bg-[#02050a]/95 backdrop-blur-md sticky top-0 z-50 px-12 py-3 flex items-center justify-between border-b border-gray-900/60">
+        <a href="index.html" class="flex items-center space-x-3.5 group">
+            <div class="w-10 h-10 rounded-full border border-cyan-500/30 bg-black/40 flex items-center justify-center shadow-[0_0_10px_rgba(0,243,255,0.15)]">
+                <i class="fa-solid fa-cube text-sm text-[#00f3ff]"></i>
+            </div>
+            <div class="flex flex-col justify-center items-center text-center">
+                <span class="text-xl font-black tracking-widest text-[#00f3ff] uppercase leading-none">BARGAIN</span>
+                <span class="text-[12px] font-black tracking-[0.34em] text-[#ff8800] uppercase mt-1.5 pl-[0.34em] leading-none">BYTES</span>
+            </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-8 text-[11px] font-extrabold tracking-[0.18em] text-gray-400">
+            <div class="relative py-3"><a href="index.html" class="tab-link hover:text-white">HOME</a></div>
+            
+            <div class="dropdown-wrapper relative py-3">
+                <a href="editing.html" class="tab-link hover:text-white flex items-center space-x-1">
+                    <span>EDITING</span><i class="fa-solid fa-chevron-down text-[8px] opacity-60"></i>
+                </a>
+                <div class="dropdown-menu absolute left-1/2 -translate-x-1/2 top-full mt-1 w-80 bg-[#030812]/95 border border-amber-500/20 rounded-md p-4 shadow-2xl backdrop-blur-lg space-y-3">
+                    <div class="text-[9px] font-black tracking-widest text-[#ff8800] pb-1 border-b border-gray-900">PRODUCTION MODULES</div>
+                    <a href="editing.html" class="flex items-center space-x-3 p-2 rounded hover:bg-amber-500/5 group/item">
+                        <div class="text-[#ff8800] text-xs"><i class="fa-solid fa-film"></i></div>
+                        <div class="text-[10px] font-bold text-white tracking-wide">GAME MONTAGES</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dropdown-wrapper relative py-3">
+                <a href="accounts.html" class="tab-link active text-[#00f3ff] flex items-center space-x-1">
+                    <span>ACCOUNTS</span><i class="fa-solid fa-chevron-down text-[8px] opacity-60"></i>
+                </a>
+                <div class="dropdown-menu absolute left-1/2 -translate-x-1/2 top-full mt-1 w-80 bg-[#030812]/95 border border-cyan-500/20 rounded-md p-4 shadow-2xl backdrop-blur-lg space-y-3">
+                    <div class="text-[9px] font-black tracking-widest text-[#00f3ff] pb-1 border-b border-gray-900">VERIFIED INVENTORY</div>
+                    <a href="accounts.html" class="flex items-center space-x-3 p-2 rounded hover:bg-cyan-500/5 group/item">
+                        <div class="text-[#00f3ff] text-xs"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="text-[10px] font-bold text-white tracking-wide">PREMIUM INVENTORY</div>
+                    </a>
+                </div>
+            </div>
+            <div class="relative py-3"><a href="tickets.html" class="tab-link hover:text-white">TICKETS</a></div>
+            
+            <div class="relative py-3"><a href="support.html" class="tab-link hover:text-white">SUPPORT / FAQS</a></div>
+        </nav>
+
+        <div class="flex items-center space-x-3 text-[12px] font-black tracking-wider">
+            <button class="border-2 border-cyan-500/80 text-[#00f3ff] px-5 py-2 rounded-md hover:bg-cyan-500/10 transition-all">LOGIN</button>
+            <button class="bg-[#ff8800] text-black border-2 border-[#ff8800] px-5 py-2 rounded-md hover:bg-amber-500 shadow-[0_0_15px_rgba(255,136,0,0.25)] transition-all">REGISTER</button>
+        </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-6 mt-10">
+        <div class="w-full relative bg-[#030710]/80 border border-gray-900/80 rounded px-4 py-3 flex items-center shadow-inner">
+            <span class="text-[#00f3ff] text-[11px] font-black tracking-widest mr-3.5 flex items-center space-x-1">
+                <span>&gt;&gt;&gt;</span>
+            </span>
+            <input id="searchInput" type="text" placeholder="SEARCH INVENTORY (E.G. MINECRAFT, GTA, FREE FIRE)..." class="w-full bg-transparent text-[10px] font-bold tracking-widest text-gray-300 placeholder-gray-600 outline-none uppercase font-mono">
+            <i class="fa-solid fa-magnifying-glass text-cyan-400/70 text-xs ml-2 cursor-pointer hover:text-cyan-400 transition-colors"></i>
+        </div>
+    </div>
+
+    <main class="max-w-4xl mx-auto px-6 mt-12 space-y-8 pb-24">
+        
+        <div class="border-l-2 border-cyan-500 pl-3 mb-10">
+            <div class="text-[9px] font-black tracking-[0.3em] text-[#00f3ff] uppercase mb-0.5">SECURED STORAGE</div>
+            <h2 class="text-xl font-black text-white tracking-wide uppercase">PREMIUM VAULT INVENTORY</h2>
+        </div>
+
+        <div class="space-y-5">
+            
+            <div class="account-card rounded-md p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div class="space-y-1.5 max-w-xl">
+                    <span class="text-[9px] font-black text-[#00f3ff] tracking-widest uppercase">FULL ACCESS BUNDLE</span>
+                    <h3 class="text-base md:text-lg font-black text-white uppercase tracking-wide">MINECRAFT JAVA & BEDROCK</h3>
+                    <p class="text-[13px] text-gray-400 sub-font font-medium tracking-wide leading-relaxed">Migration Complete • Safe Multiplayer • Includes Rare Legacy Capes & Clean Name History</p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto pt-4 sm:pt-0 border-t border-gray-900/60 sm:border-0">
+                    <div class="text-xl md:text-2xl font-black text-white tracking-wide" style="font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);">
+                        $24.99
+                    </div>
+                    <button class="mt-3 w-full sm:w-auto bg-[#00f3ff] text-black font-black text-[11px] tracking-wider px-5 py-2.5 rounded hover:bg-cyan-400 transition-all uppercase flex items-center justify-center space-x-1.5 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+                        <span>PURCHASE</span>
+                        <i class="fa-solid fa-angle-right text-[9px] transform translate-y-[0.5px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="account-card rounded-md p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div class="space-y-1.5 max-w-xl">
+                    <span class="text-[9px] font-black text-[#00f3ff] tracking-widest uppercase">STACKED INVENTORY</span>
+                    <h3 class="text-base md:text-lg font-black text-white uppercase tracking-wide">GARENA FREE FIRE</h3>
+                    <p class="text-[13px] text-gray-400 sub-font font-medium tracking-wide leading-relaxed">Heroic Tier Level 65+ • Evo Gun Skins Maxed Out • Elite Pass bundles loaded</p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto pt-4 sm:pt-0 border-t border-gray-900/60 sm:border-0">
+                    <div class="text-xl md:text-2xl font-black text-white tracking-wide" style="font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);">
+                        $39.99
+                    </div>
+                    <button class="mt-3 w-full sm:w-auto bg-[#00f3ff] text-black font-black text-[11px] tracking-wider px-5 py-2.5 rounded hover:bg-cyan-400 transition-all uppercase flex items-center justify-center space-x-1.5 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+                        <span>PURCHASE</span>
+                        <i class="fa-solid fa-angle-right text-[9px] transform translate-y-[0.5px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="account-card rounded-md p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div class="space-y-1.5 max-w-xl">
+                    <span class="text-[9px] font-black text-[#00f3ff] tracking-widest uppercase">ONLINE MULTI-MILLIONAIRE</span>
+                    <h3 class="text-base md:text-lg font-black text-white uppercase tracking-wide">GRAND THEFT AUTO V</h3>
+                    <p class="text-[13px] text-gray-400 sub-font font-medium tracking-wide leading-relaxed">Rank 250+ • $100M+ Banked Cash • High-End Apartments, Facility & Heist Gear</p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto pt-4 sm:pt-0 border-t border-gray-900/60 sm:border-0">
+                    <div class="text-xl md:text-2xl font-black text-white tracking-wide" style="font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);">
+                        $19.99
+                    </div>
+                    <button class="mt-3 w-full sm:w-auto bg-[#00f3ff] text-black font-black text-[11px] tracking-wider px-5 py-2.5 rounded hover:bg-cyan-400 transition-all uppercase flex items-center justify-center space-x-1.5 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+                        <span>PURCHASE</span>
+                        <i class="fa-solid fa-angle-right text-[9px] transform translate-y-[0.5px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="account-card rounded-md p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div class="space-y-1.5 max-w-xl">
+                    <span class="text-[9px] font-black text-[#00f3ff] tracking-widest uppercase">COMPLETE EDITION</span>
+                    <h3 class="text-base md:text-lg font-black text-white uppercase tracking-wide">RED DEAD REDEMPTION 2</h3>
+                    <p class="text-[13px] text-gray-400 sub-font font-medium tracking-wide leading-relaxed">Story Mode 100% Achieved • Online High-Tier Roles Unlocked • Elite Arabian Mounts</p>
+                </div>
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between w-full sm:w-auto pt-4 sm:pt-0 border-t border-gray-900/60 sm:border-0">
+                    <div class="text-xl md:text-2xl font-black text-white tracking-wide" style="font-family: 'Orbitron', sans-serif; text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);">
+                        $29.99
+                    </div>
+                    <button class="mt-3 w-full sm:w-auto bg-[#00f3ff] text-black font-black text-[11px] tracking-wider px-5 py-2.5 rounded hover:bg-cyan-400 transition-all uppercase flex items-center justify-center space-x-1.5 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+                        <span>PURCHASE</span>
+                        <i class="fa-solid fa-angle-right text-[9px] transform translate-y-[0.5px]"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+            var cards = Array.from(document.querySelectorAll('.account-card, .studio-card'));
+            function updateFilter() {
+                var query = searchInput.value.trim().toLowerCase();
+                cards.forEach(function (card) {
+                    var text = card.textContent.toLowerCase();
+                    card.style.display = query === '' || text.includes(query) ? '' : 'none';
+                });
+            }
+            searchInput.addEventListener('input', updateFilter);
+            searchInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') event.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
